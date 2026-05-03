@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.msvc.invex.application.entrypoints.dto.AuthRequest;
+import com.msvc.invex.application.entrypoints.dto.JwtAuthenticationException;
 
 @Service
 public class AuthService {
@@ -24,7 +25,7 @@ public class AuthService {
 
         if (!validUsername.equals(request.getUsername()) ||
             !validPassword.equals(request.getPassword())) {
-            throw new RuntimeException("Credenciales inválidas");
+            throw new JwtAuthenticationException("Credenciales inválidas");
         }
 
         return jwtService.generateToken(request.getUsername());
