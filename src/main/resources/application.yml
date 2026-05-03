@@ -2,5 +2,10 @@ spring:
   application:
     name: ms-invex-security
 jwt:
-  secret: my-secret-key-invex
-  expiration: 3600000
+  secret: my-super-secret-key-invex-2026-very-secure
+  expiration: 600000
+
+security:
+  auth:
+    username: admin
+    password: 123456
