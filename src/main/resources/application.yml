@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: ms-invex-security
+jwt:
+  secret: my-secret-key-invex
+  expiration: 3600000
