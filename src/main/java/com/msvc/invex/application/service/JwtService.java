@@ -1,6 +1,7 @@
 package com.msvc.invex.application.service;
 
 import io.jsonwebtoken.*;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import lombok.NoArgsConstructor;
 
@@ -24,7 +25,7 @@ public class JwtService {
 	private long expiration;
 
 	public String generateToken(String username) {
-		SecretKey key = Keys.hmacShaKeyFor(secret.getBytes());
+		SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
 
 		return Jwts.builder().setSubject(username).setIssuedAt(new Date())
 				.setExpiration(new Date(System.currentTimeMillis() + expiration))
@@ -33,7 +34,7 @@ public class JwtService {
 
 	public void validateToken(String token) {
 		try {
-			SecretKey key = Keys.hmacShaKeyFor(secret.getBytes());
+			SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
 			Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
 
 		} catch (ExpiredJwtException e) {
